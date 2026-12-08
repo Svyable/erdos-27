@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 27: no fixed ratio C admits ε-almost covering systems with moduli in [N, CN]"
+  description: >-
+    Erdős Problem 27 asks whether there is a constant C > 1 such that for every ε > 0 and every
+    N >= 1 there is a system of congruences with distinct moduli in [N, CN] covering all integers
+    except a set of density at most ε. Filaseta, Ford, Konyagin, Pomerance and Yu proved that the
+    answer is no. This project contains a Lean proof of that negative answer. The Lean proof is
+    Boris Alexeev's formalisation from his lean-proofs repository, ported without mathematical
+    change to a current Lean and Mathlib.
+  authors:
+    - "Boris Alexeev"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B25", "11N35"]
+
+sources:
+  - title: "Sieving by large integers and covering systems of congruences"
+    authors:
+      - "Michael Filaseta"
+      - "Kevin Ford"
+      - "Sergei Konyagin"
+      - "Carl Pomerance"
+      - "Gang Yu"
+    type: "paper"
+    location: "J. Amer. Math. Soc. 20 (2007), 495-517"
+    relationship: "formalizes"
+    note: >-
+      Named in the original Lean file as the informal source. The original file describes its proof
+      as the fixed-ratio specialisation of the smooth/rough fibre argument of this paper. The
+      submitter has not compared the Lean proof with the paper line by line.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 27"
+    type: "other"
+    location: "https://www.erdosproblems.com/27"
+    relationship: "background"
+    note: "The problem as listed on the Erdős problems site."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos27.lean"
+    relationship: "adapts"
+    note: >-
+      This project is a port of that formalisation (Boris Alexeev's lean-proofs repository, Lean and
+      Mathlib v4.33.0, Apache 2.0): the file and its five local imports (from ErdosProblems and UnitFractions) are
+      copied, given the module header, renamed to Solution.*, and adapted to Mathlib
+      v4.35.0-rc2 by the changes listed in PORT-CHANGES.md and in the notice at the top of each changed
+      file. No statement and no definition was changed.
+
+status:
+  scope: >-
+    Formalized: the negation of the positive assertion of Erdős Problem 27, as the theorem
+    Erdos27.erdos_27. Not formalized: the other results of the source paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-5.6 Sol"]
+      framework: "Codex"
+      tool_setup: >-
+        As recorded by Boris Alexeev in the header of the original file ("Formal authors: Codex,
+        GPT-5.6 Sol") and in data/sources.yaml of his repository. The submitter has no further
+        details of the tools, prompts, cost or time.
+      cost:
+        wall_time: "unknown"
+        spend_usd: "unknown"
+        hardware: "unknown"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The port only: a Claude Code agent, directed by the maintainer, wrote the script that copies
+        the files and adds the module header, fixed the build against Mathlib v4.35.0-rc2, cut the
+        statement and its definitions verbatim into Challenge.lean, and wrote the metadata.
+      cost:
+        wall_time: "under one hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud container"
+      prompting_notes: "n/a"
+  spend_usd: "unknown"
+  notes: >-
+    The proof is AI-generated work published by Boris Alexeev. The port did not change any
+    statement, definition or proof idea.
+
+fidelity:
+  divergences: >-
+    Against the source: a system is a finset of positive moduli with one residue class for each, so
+    the moduli are distinct by definition; the moduli lie in the closed real interval [N, CN]; the
+    density of the uncovered integers is their exact proportion in one common period (the lcm of the
+    moduli); ε and C are real with C > 1, and N >= 1 is a natural number. Against the original Lean file: none in the statement or the definitions.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The proof is checked by the Lean kernel; #print axioms on Erdos27.erdos_27 gives only propext,
+    Classical.choice and Quot.sound. Comparator checks that the theorem and each definition agree
+    between Challenge.lean and the Solution modules. No human has reviewed the mathematics of the
+    Lean proof for this submission.
+
+alignment:
+  namespace: "Erdos27"
+  statements:
+    - source: "Erdős Problem 27; Filaseta, Ford, Konyagin, Pomerance and Yu 2007"
+      lean: "Erdos27.erdos_27"
+      module: "Challenge"
+      status: "proved"
+      note: "The negative answer: no constant C > 1 has the property asked for."
+
+acknowledgements: >-
+  Boris Alexeev, for the formalisation and for agreeing to Palomar entries made on his behalf; Paul
+  Lezeau, who passed on that agreement; Daniel Veljjanoski, whose Erdős 1118 entry this layout follows;
+  Mathlib; the Erdős problems site and its contributors.

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos27.erdos_27"
+  ],
+  "definition_names": [
+    "Erdos27.ResidueSystem",
+    "Erdos27.ResidueSystem.period",
+    "Erdos27.ResidueSystem.uncovered",
+    "Erdos27.ResidueSystem.uncoveredMod",
+    "Erdos27.ResidueSystem.uncoveredDensity",
+    "Erdos27.ResidueSystem.InWindow",
+    "Erdos27.IsEpsilonAlmostCovering",
+    "Erdos27.Erdos27Question"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
